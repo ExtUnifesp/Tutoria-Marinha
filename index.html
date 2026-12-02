@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoria em Gestão de Sistemas Marinhos | Extensão UNIFESP</title>
+    <meta name="description" content="Portal de curadoria científica e trilha educativa costeira desenvolvido por estudantes do BICT Mar - UNIFESP Baixada Santista.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            950: '#051526',
+                            900: '#0A2540',
+                            800: '#0E375C',
+                            700: '#0E7490',
+                            600: '#0891B2',
+                            100: '#E0F2FE',
+                            50:  '#F0F9FF',
+                        },
+                        mangrove: {
+                            700: '#0F766E',
+                            600: '#0D9488',
+                            500: '#14B8A6',
+                            100: '#CCFBF1',
+                            50:  '#F0FDFA',
+                        },
+                        sand: {
+                            100: '#F1F5F9',
+                            50:  '#F8FAFC',
+                        },
+                        coral: {
+                            600: '#D97706',
+                            500: '#F59E0B',
+                            100: '#FEF3C7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Estilos complementares para micro-interações e acessibilidade */
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .hero-pattern {
+            background-color: #0A2540;
+            background-image: 
+                radial-gradient(at 85% 15%, rgba(14, 116, 144, 0.45) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(13, 148, 136, 0.35) 0px, transparent 50%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .tab-active {
+            background-color: #0A2540;
+            color: #FFFFFF;
+            box-shadow: 0 10px 15px -3px rgba(10, 37, 64, 0.2);
+        }
+        .tab-inactive {
+            background-color: #FFFFFF;
+            color: #334155;
+            border: 1px solid #E2E8F0;
+        }
+        .tab-inactive:hover {
+            background-color: #F1F5F9;
+            border-color: #CBD5E1;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748B;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ocean-700 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGAÇÃO FIXA                                               -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo / Identidade -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-900 via-ocean-700 to-mangrove-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-water text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-ocean-900 text-base md:text-lg leading-tight block">Tutoria Marinha</span>
+                        <span class="text-[11px] font-medium text-ocean-700 uppercase tracking-wider block">Extensão UNIFESP • BICT Mar</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+                    <a href="#projeto" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-ocean-900 hover:bg-slate-100 transition-colors">O Projeto</a>
+                    <button onclick="selectBlockAndScroll(1)" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-ocean-900 hover:bg-slate-100 transition-colors">Bloco 1: Ecossistemas</button>
+                    <button onclick="selectBlockAndScroll(2)" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-ocean-900 hover:bg-slate-100 transition-colors">Bloco 2: Boas Práticas</button>
+                    <button onclick="selectBlockAndScroll(3)" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-ocean-900 hover:bg-slate-100 transition-colors">Bloco 3: Clima & Resiliência</button>
+                    <a href="#curadoria" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-ocean-900 hover:bg-slate-100 transition-colors">Materiais & Links</a>
+                    <a href="#avaliacao" class="ml-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-ocean-900 text-white hover:bg-ocean-800 shadow-sm transition-all flex items-center gap-2">
+                        <i class="fa-regular fa-comment-dots"></i> Avalie & Participe
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-xl">
+            <a href="#projeto" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">O Projeto</a>
+            <button onclick="selectBlockAndScroll(1); closeMobileMenu();" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">Bloco 1: Ecossistemas</button>
+            <button onclick="selectBlockAndScroll(2); closeMobileMenu();" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">Bloco 2: Boas Práticas</button>
+            <button onclick="selectBlockAndScroll(3); closeMobileMenu();" class="w-full text-left block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">Bloco 3: Clima & Resiliência</button>
+            <a href="#curadoria" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100">Materiais & Links</a>
+            <a href="#avaliacao" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold bg-ocean-900 text-white text-center mt-2">Avalie & Participe</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION                                                          -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="hero-pattern text-white pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden">
+        <!-- Elemento decorativo SVG de onda -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 320C320 220 480 420 800 320C1120 220 1280 380 1440 300V600H0V320Z" fill="#38BDF8"/>
+                <path d="M0 400C280 320 560 480 880 390C1160 310 1320 440 1440 380V600H0V400Z" fill="#2DD4BF"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <!-- Badge Institucional -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-sky-200 text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-mangrove-500 animate-pulse"></span>
+                    Projeto de Extensão Universitária • UNIFESP Baixada Santista (2026)
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-6">
+                    Tutoria em Gestão de <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-teal-300 to-emerald-300">Sistemas Marinhos</span>
+                </h1>
+
+                <!-- Subtítulo -->
+                <p class="text-slate-200 text-base sm:text-lg lg:text-xl leading-relaxed mb-8 font-normal">
+                    Conectando ciência oceânica e comunidades costeiras da Baixada Santista. Uma trilha educativa aberta com curadoria científica de guias, ferramentas práticas e monitoramento oficial para proteger o litoral e enfrentar as mudanças climáticas.
+                </p>
+
+                <!-- Botões de Ação -->
+                <div class="flex flex-col sm:flex-row gap-4 mb-14">
+                    <a href="#blocos" class="px-6 py-4 rounded-2xl bg-coral-500 hover:bg-coral-600 text-ocean-950 font-display font-bold text-base shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-compass"></i>
+                        Explorar as 3 Trilhas Curadas
+                    </a>
+                    <a href="#avaliacao" class="px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-base transition-all flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        Responder Pesquisa da Comunidade
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cards Rápidos de Destaque / Pilares -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-filter-circle-dollar"></i>
+                    </div>
+                    <h2 class="font-display font-bold text-lg text-white mb-2">Mediação do Conhecimento</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Combate à desinformação por meio da seleção criteriosa de fontes científicas confiáveis, organizadas em linguagem clara para o cotidiano.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-11 h-11 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h2 class="font-display font-bold text-lg text-white mb-2">Curadoria Científica</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Acesso rápido a cartilhas, vídeos educativos, boletins de monitoramento e aplicativos de ciência cidadã de instituições de referência.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h2 class="font-display font-bold text-lg text-white mb-2">Resiliência Costeira</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Estratégias locais de adaptação climática, prevenção contra erosão e ressacas, e fortalecimento da participação comunitária.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO: O PROJETO & EQUIPE                                             -->
+    <!-- ===================================================================== -->
+    <section id="projeto" class="py-16 md:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Coluna Esquerda: Contexto Socioambiental -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-ocean-50 text-ocean-700 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-anchor"></i> Sobre a Iniciativa Extensionista
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ocean-900 leading-tight">
+                        Por que democratizar a gestão costeira na Baixada Santista?
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Grande parte dos moradores e trabalhadores das zonas costeiras depende diretamente do mar para subsistência, lazer, turismo e bem-estar, mas nem sempre encontra caminhos claros para acessar informações confiáveis sobre como os ecossistemas marinhos funcionam e como protegê-los.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Diante da <strong>emergência climática</strong> — marcada pelo aumento na frequência de ressacas, erosão de praias, eventos extremos de chuva e elevação do nível do mar —, as populações litorâneas estão na linha de frente dos impactos. Este portal adapta nosso planejamento extensionista para atuar como uma <strong>plataforma digital de curadoria educativa e mediação do conhecimento</strong>, filtrando materiais de instituições científicas reconhecidas em uma trilha gratuita e acessível.
+                    </p>
+
+                    <!-- Box de Vinculação Acadêmica -->
+                    <div class="p-5 rounded-2xl bg-sand-50 border border-slate-200/90 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-ocean-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-university"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-ocean-900 text-sm sm:text-base">Vinculação Curricular (2026)</h3>
+                            <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                                Atividade desenvolvida na Unidade Curricular <strong>Tecnologias e Estratégias para Gestão de Sistemas Marinhos e Costeiros</strong>, do curso de Bacharelado Interdisciplinar em Ciência e Tecnologia do Mar (<strong>BICT Mar</strong>) — Instituto do Mar (IMar), UNIFESP Campus Baixada Santista.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Integrantes do Grupo -->
+                <div class="lg:col-span-5 bg-sand-50 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-ocean-900">Equipe Executora</h3>
+                            <p class="text-xs font-medium text-ocean-700 mt-0.5">Estudantes BICT Mar • Turno Noturno</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-mangrove-100 text-mangrove-700 text-xs font-bold">
+                            UNIFESP 2026
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- Integrante 1 -->
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                            <div class="w-10 h-10 rounded-full bg-ocean-900 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
+                                DL
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-900 text-sm">David Guilherme Martins Avila Larrosa</p>
+                                <p class="text-xs text-slate-500">Graduando em Ciência e Tecnologia do Mar</p>
+                            </div>
+                        </div>
+
+                        <!-- Integrante 2 -->
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                            <div class="w-10 h-10 rounded-full bg-ocean-700 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
+                                TC
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-900 text-sm">Tainara Criniti</p>
+                                <p class="text-xs text-slate-500">Graduanda em Ciência e Tecnologia do Mar</p>
+                            </div>
+                        </div>
+
+                        <!-- Integrante 3 -->
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                            <div class="w-10 h-10 rounded-full bg-mangrove-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
+                                TM
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-900 text-sm">Thomas Seiji Maeda</p>
+                                <p class="text-xs text-slate-500">Graduando em Ciência e Tecnologia do Mar</p>
+                            </div>
+                        </div>
+
+                        <!-- Integrante 4 -->
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                            <div class="w-10 h-10 rounded-full bg-slate-700 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
+                                AG
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-900 text-sm">Alexandre de Carvalho Guariso</p>
+                                <p class="text-xs text-slate-500">Graduando em Ciência e Tecnologia do Mar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO: OS 3 BLOCOS TEMÁTICOS (TRILHAS DE APRENDIZAGEM CURADAS)        -->
+    <!-- ===================================================================== -->
+    <section id="blocos" class="py-16 md:py-24 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-mangrove-100 text-mangrove-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-route"></i> Trilhas de Aprendizagem Curadas
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ocean-900 mb-4">
+                    Os 3 Blocos Temáticos
+                </h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    Estruturamos os conteúdos de instituições científicas e ambientais em <strong>três etapas progressivas de aprendizagem</strong>, com uma síntese introdutória e links selecionados explicando por que vale a pena acessar cada recurso.
+                </p>
+            </div>
+
+            <!-- Navegação por Abas dos 3 Blocos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-10" role="tablist">
+                <button id="tab-btn-1" onclick="switchBlock(1)" role="tab" aria-selected="true" class="tab-active p-5 rounded-2xl text-left transition-all flex items-start gap-4 cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center font-display font-extrabold text-lg shrink-0">
+                        01
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-wider opacity-80 font-semibold block">Bloco 1</span>
+                        <span class="font-display font-bold text-base sm:text-lg leading-snug block">Entendendo a Zona Costeira</span>
+                    </div>
+                </button>
+
+                <button id="tab-btn-2" onclick="switchBlock(2)" role="tab" aria-selected="false" class="tab-inactive p-5 rounded-2xl text-left transition-all flex items-start gap-4 cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-ocean-50 text-ocean-700 flex items-center justify-center font-display font-extrabold text-lg shrink-0">
+                        02
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-ocean-700 font-semibold block">Bloco 2</span>
+                        <span class="font-display font-bold text-base sm:text-lg leading-snug block">Boas Práticas e Ciência Cidadã</span>
+                    </div>
+                </button>
+
+                <button id="tab-btn-3" onclick="switchBlock(3)" role="tab" aria-selected="false" class="tab-inactive p-5 rounded-2xl text-left transition-all flex items-start gap-4 cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-coral-100 text-coral-600 flex items-center justify-center font-display font-extrabold text-lg shrink-0">
+                        03
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-coral-600 font-semibold block">Bloco 3</span>
+                        <span class="font-display font-bold text-base sm:text-lg leading-snug block">Emergência Climática e Resiliência</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- CONTEÚDO DO BLOCO 1                                           -->
+            <!-- ============================================================= -->
+            <div id="block-content-1" class="block-panel space-y-8">
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-ocean-100 text-ocean-800 text-xs font-bold">Trilha Curada #01 • Fundamentos Ecológicos</span>
+                            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-ocean-900 mt-2">
+                                Entendendo a Zona Costeira: Praias, Restingas e Manguezais
+                            </h3>
+                        </div>
+                        <span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-layer-group mr-1"></i> Síntese + 3 Recursos Selecionados</span>
+                    </div>
+
+                    <div class="prose max-w-none text-slate-600 space-y-4 leading-relaxed">
+                        <p>
+                            Quem mora ou visita a Baixada Santista costuma enxergar a praia apenas como espaço de lazer e o manguezal como uma área distante. Na ciência marinha, porém, esses ambientes formam um <strong>sistema costeiro integrado</strong>: a vegetação de restinga fixa a areia contra os ventos e ondas, enquanto os manguezais funcionam como berçário da vida marinha e esponjas naturais contra enchentes.
+                        </p>
+
+                        <div class="p-4 rounded-xl bg-ocean-50/80 border border-ocean-100 text-sm text-ocean-950 flex items-start gap-3">
+                            <i class="fa-solid fa-compass text-ocean-700 mt-1"></i>
+                            <div>
+                                <strong>Por que começar por esta trilha?</strong> Compreender a conexão entre bacia hidrográfica, estuário e oceano é o primeiro passo da <em>Cultura Oceânica</em> para entender como nossas ações na cidade afetam diretamente a qualidade das praias.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cards de Links Externos Curados do Bloco 1 -->
+                    <div class="mt-8 pt-6 border-t border-slate-100">
+                        <h4 class="font-display font-bold text-base text-ocean-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-bookmark text-ocean-700"></i> Materiais Selecionados para esta Etapa
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-5 rounded-2xl bg-sand-50 border border-slate-200 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-ocean-700 block mb-1">UNESCO / Década do Oceano</span>
+                                    <h5 class="font-display font-bold text-base text-slate-900 mb-2">Portal Cultura Oceânica para Todos</h5>
+                                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                        <strong>Por que acessar:</strong> Apresenta de forma visual os 7 princípios essenciais sobre como o oceano regula o clima e sustenta a vida na Terra.
+                                    </p>
+                                </div>
+                                <a href="https://oceanliteracy.unesco.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition-colors">
+                                    Acessar Portal <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-sand-50 border border-slate-200 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-mangrove-700 block mb-1">Fundação Projeto Tamar</span>
+                                    <h5 class="font-display font-bold text-base text-slate-900 mb-2">Educação Ambiental e Fauna Marinha</h5>
+                                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                        <strong>Por que acessar:</strong> Reúne guias ilustrados sobre biodiversidade marinha brasileira, ciclos de vida e conservação de habitats costeiros.
+                                    </p>
+                                </div>
+                                <a href="https://www.tamar.org.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition-colors">
+                                    Acessar Materiais <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-sand-50 border border-slate-200 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700 block mb-1">Instituto Mar Azul</span>
+                                    <h5 class="font-display font-bold text-base text-slate-900 mb-2">Pesquisa e Conservação Costeira</h5>
+                                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                        <strong>Por que acessar:</strong> Conteúdos educativos e projetos aplicados sobre ecossistemas marinhos, estuários e engajamento comunitário no litoral.
+                                    </p>
+                                </div>
+                                <a href="https://institutomarazul.org.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition-colors">
+                                    Conhecer Iniciativa <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- CONTEÚDO DO BLOCO 2 (LINKS + CHECKLIST INTERATIVO)            -->
+            <!-- ============================================================= -->
+            <div id="block-content-2" class="block-panel hidden space-y-8">
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-mangrove-100 text-mangrove-700 text-xs font-bold">Trilha Curada #02 • Ação Cotidiana & Monitoramento</span>
+                            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-ocean-900 mt-2">
+                                Boas Práticas e Ciência Cidadã no Litoral
+                            </h3>
+                        </div>
+                        <span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-mobile-screen mr-1"></i> Ferramentas Práticas + Autoavaliação</span>
+                    </div>
+
+                    <p class="text-slate-600 text-base mb-6 leading-relaxed">
+                        Além de reduzir impactos individuais na areia e nos canais urbanos, qualquer morador ou visitante pode colaborar diretamente com cientistas e órgãos ambientais usando aplicativos gratuitos de <strong>ciência cidadã</strong> e respeitando os protocolos de resgate de fauna marinha.
+                    </p>
+
+                    <!-- Cards de Links Externos Curados do Bloco 2 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+                        <div class="p-5 rounded-2xl bg-sand-50 border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-ocean-700 block mb-1">App • Ocean Conservancy</span>
+                                <h5 class="font-display font-bold text-base text-slate-900 mb-2">Clean Swell (Lixo nas Praias)</h5>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                    <strong>Por que acessar:</strong> Permite registrar cada item de lixo recolhido na praia e envia os dados automaticamente para o banco mundial de monitoramento de resíduos marinhos.
+                                </p>
+                            </div>
+                            <a href="https://oceanconservancy.org/trash-free-seas/international-coastal-cleanup/cleanswell/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition-colors">
+                                Baixar / Conhecer App <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-sand-50 border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-mangrove-700 block mb-1">App • NatGeo & CalAcademy</span>
+                                <h5 class="font-display font-bold text-base text-slate-900 mb-2">iNaturalist (Biodiversidade)</h5>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                    <strong>Por que acessar:</strong> Fotografe aves, caranguejos, conchas ou plantas da restinga para descobrir a espécie e ajudar pesquisadores a mapear a fauna local.
+                                </p>
+                            </div>
+                            <a href="https://www.inaturalist.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition-colors">
+                                Explorar Plataforma <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-sand-50 border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 block mb-1">CETESB • Governo de SP</span>
+                                <h5 class="font-display font-bold text-base text-slate-900 mb-2">Boletim de Balneabilidade das Praias</h5>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                    <strong>Por que acessar:</strong> Mapa oficial atualizado semanalmente indicando quais praias da Baixada Santista estão próprias ou impróprias para banho.
+                                </p>
+                            </div>
+                            <a href="https://qualipraia.cetesb.sp.gov.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition-colors">
+                                Consultar Praias <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Checklist Interativo -->
+                    <div class="pt-8 border-t border-slate-200">
+                        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                            <div>
+                                <h4 class="font-display font-extrabold text-lg sm:text-xl text-ocean-900">
+                                    Você é um Guardião Costeiro?
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                    Marque as práticas recomendadas por órgãos ambientais que você já adota no dia a dia:
+                                </p>
+                            </div>
+                            <div class="bg-ocean-900 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-award text-coral-500"></i>
+                                Pontuação: <span id="guardian-score">0</span> / 6
+                            </div>
+                        </div>
+
+                        <!-- Barra de Progresso em Tempo Real -->
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-6 border border-slate-200/80">
+                            <div id="guardian-progress-bar" class="h-full bg-gradient-to-r from-ocean-600 via-mangrove-500 to-emerald-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                        </div>
+
+                        <!-- Lista Interativa -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="checklist-container">
+                            <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-ocean-600 bg-sand-50/50 cursor-pointer transition-all select-none">
+                                <input type="checkbox" onchange="updateGuardianScore()" class="guardian-check mt-1 w-5 h-5 rounded text-ocean-700 focus:ring-ocean-600">
+                                <div>
+                                    <span class="font-semibold text-slate-900 text-sm block">Recolher 100% dos resíduos (inclusive bitucas e microplásticos)</span>
+                                    <span class="text-xs text-slate-500 mt-0.5 block">Bitucas de cigarro liberam metais pesados e levam anos para se decompor na areia.</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-ocean-600 bg-sand-50/50 cursor-pointer transition-all select-none">
+                                <input type="checkbox" onchange="updateGuardianScore()" class="guardian-check mt-1 w-5 h-5 rounded text-ocean-700 focus:ring-ocean-600">
+                                <div>
+                                    <span class="font-semibold text-slate-900 text-sm block">Respeitar as áreas cercadas de restinga</span>
+                                    <span class="text-xs text-slate-500 mt-0.5 block">Usar apenas as passarelas e acessos demarcados para não destruir a vegetação fixadora de dunas.</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-ocean-600 bg-sand-50/50 cursor-pointer transition-all select-none">
+                                <input type="checkbox" onchange="updateGuardianScore()" class="guardian-check mt-1 w-5 h-5 rounded text-ocean-700 focus:ring-ocean-600">
+                                <div>
+                                    <span class="font-semibold text-slate-900 text-sm block">Não alimentar aves marinhas, tartarugas ou animais silvestres</span>
+                                    <span class="text-xs text-slate-500 mt-0.5 block">Alimentos humanos causam doenças e alteram o comportamento natural de busca por comida.</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-ocean-600 bg-sand-50/50 cursor-pointer transition-all select-none">
+                                <input type="checkbox" onchange="updateGuardianScore()" class="guardian-check mt-1 w-5 h-5 rounded text-ocean-700 focus:ring-ocean-600">
+                                <div>
+                                    <span class="font-semibold text-slate-900 text-sm block">Respeitar o período de defeso no consumo de pescado</span>
+                                    <span class="text-xs text-slate-500 mt-0.5 block">Evitar consumir espécies em época de reprodução (como o camarão-rosa ou caranguejo-uçá).</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-ocean-600 bg-sand-50/50 cursor-pointer transition-all select-none">
+                                <input type="checkbox" onchange="updateGuardianScore()" class="guardian-check mt-1 w-5 h-5 rounded text-ocean-700 focus:ring-ocean-600">
+                                <div>
+                                    <span class="font-semibold text-slate-900 text-sm block">Acionar o resgate ao encontrar fauna marinha debilitada</span>
+                                    <span class="text-xs text-slate-500 mt-0.5 block">Nunca devolver tartarugas, golfinhos ou pinguins encalhados à força para o mar; acionar o PMP-BS (0800 642 3341).</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 hover:border-ocean-600 bg-sand-50/50 cursor-pointer transition-all select-none">
+                                <input type="checkbox" onchange="updateGuardianScore()" class="guardian-check mt-1 w-5 h-5 rounded text-ocean-700 focus:ring-ocean-600">
+                                <div>
+                                    <span class="font-semibold text-slate-900 text-sm block">Não descartar óleo de cozinha ou lixo nos bueiros</span>
+                                    <span class="text-xs text-slate-500 mt-0.5 block">Os canais urbanos deságuam diretamente nas praias e no estuário de Santos e São Vicente.</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Feedback Dinâmico do Checklist -->
+                        <div id="guardian-feedback" class="mt-6 p-4 rounded-2xl bg-ocean-50 border border-ocean-100 text-ocean-900 text-sm font-medium flex items-center gap-3">
+                            <i class="fa-solid fa-circle-info text-ocean-700 text-lg"></i>
+                            <span>Marque os itens acima para acompanhar seu progresso de engajamento costeiro!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- CONTEÚDO DO BLOCO 3                                           -->
+            <!-- ============================================================= -->
+            <div id="block-content-3" class="block-panel hidden space-y-8">
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-coral-100 text-coral-600 text-xs font-bold">Trilha Curada #03 • Adaptação Climática & Alertas</span>
+                            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-ocean-900 mt-2">
+                                Emergência Climática e Resiliência na Baixada Santista
+                            </h3>
+                        </div>
+                        <span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-satellite-dish mr-1"></i> Síntese + 3 Portais de Monitoramento</span>
+                    </div>
+
+                    <div class="space-y-5 text-slate-600 leading-relaxed">
+                        <p>
+                            As cidades litorâneas concentram grande densidade populacional e infraestrutura crítica próxima ao nível do mar. Na Baixada Santista, o aquecimento oceânico e a elevação do nível médio do mar intensificam ressacas, erosão de praias e alagamentos quando chuvas fortes coincidem com a maré alta. Acompanhar boletins técnicos e defender Soluções Baseadas na Natureza (como a recuperação de manguezais) fortalece a segurança comunitária.
+                        </p>
+
+                        <!-- Cards de Links Externos Curados do Bloco 3 -->
+                        <div class="pt-4">
+                            <h4 class="font-display font-bold text-base text-ocean-900 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-bookmark text-coral-600"></i> Portais Oficiais e Relatórios Curados
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="p-5 rounded-2xl bg-sand-50 border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-coral-600 block mb-1">CEMADEN • Governo Federal</span>
+                                        <h5 class="font-display font-bold text-base text-slate-900 mb-2">Monitoramento e Alertas de Risco</h5>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                            <strong>Por que acessar:</strong> Painel oficial em tempo real com mapas de previsão de chuvas extremas, riscos hidrológicos e alertas preventivos para municípios costeiros.
+                                        </p>
+                                    </div>
+                                    <a href="https://www.gov.br/cemaden/pt-br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition-colors">
+                                        Ver Alertas <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-sand-50 border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-ocean-700 block mb-1">NPH-Unisanta • Baixada Santista</span>
+                                        <h5 class="font-display font-bold text-base text-slate-900 mb-2">Boletim Oceanográfico e Marés</h5>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                            <strong>Por que acessar:</strong> Previsão regional de altura das ondas, nível do mar e alertas de ressaca específicos para Santos, São Vicente, Guarujá e região.
+                                        </p>
+                                    </div>
+                                    <a href="https://nph.unisanta.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition-colors">
+                                        Consultar Previsão <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-sand-50 border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-mangrove-700 block mb-1">ONU Meio Ambiente (PNUMA)</span>
+                                        <h5 class="font-display font-bold text-base text-slate-900 mb-2">Emergência Climática e Adaptação</h5>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                            <strong>Por que acessar:</strong> Reportagens explicativas e sínteses globais sobre adaptação baseada em ecossistemas e proteção de zonas costeiras vulneráveis.
+                                        </p>
+                                    </div>
+                                    <a href="https://www.unep.org/pt-br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition-colors">
+                                        Ler Conteúdos <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO: BIBLIOTECA DE CURADORIA (FILTRÁVEL POR BLOCO E TIPO DE MÍDIA)  -->
+    <!-- ===================================================================== -->
+    <section id="curadoria" class="py-16 md:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho e Botão Sugerir / Adicionar Link Curado -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-ocean-50 text-ocean-700 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-compass-drafting"></i> Acervo Digital Selecionado
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ocean-900">
+                        Biblioteca de Curadoria Científica
+                    </h2>
+                    <p class="text-slate-600 text-base mt-2 max-w-2xl">
+                        Explore todos os guias, vídeos, aplicativos e painéis de monitoramento selecionados pelo grupo de instituições de referência. Filtre por trilha temática ou tipo de recurso.
+                    </p>
+                </div>
+
+                <!-- Botão Sugerir / Adicionar Link Curado -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="openAddMaterialModal()" class="px-4 py-3 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i> Sugerir / Adicionar Link Curado
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Filtros Dupla (Tipo de Mídia + Bloco Temático) -->
+            <div class="space-y-4 pb-6 mb-8 border-b border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap gap-2" id="filter-buttons">
+                        <button onclick="filterMaterials('todos')" data-filter="todos" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-ocean-900 text-white transition-all cursor-pointer">
+                            Todos os Tipos
+                        </button>
+                        <button onclick="filterMaterials('guia')" data-filter="guia" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer">
+                            Guias / Cartilhas
+                        </button>
+                        <button onclick="filterMaterials('video')" data-filter="video" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer">
+                            Vídeos / Documentários
+                        </button>
+                        <button onclick="filterMaterials('ferramenta')" data-filter="ferramenta" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer">
+                            Apps / Ferramentas
+                        </button>
+                        <button onclick="filterMaterials('monitoramento')" data-filter="monitoramento" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer">
+                            Monitoramento / Dados
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <select id="block-filter-select" onchange="filterByBlock(this.value)" aria-label="Filtrar por bloco temático" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-medium focus:outline-none focus:border-ocean-700">
+                            <option value="todos">Todos os Blocos</option>
+                            <option value="Bloco 1: Ecossistemas">Bloco 1: Zona Costeira</option>
+                            <option value="Bloco 2: Boas Práticas">Bloco 2: Boas Práticas</option>
+                            <option value="Bloco 3: Clima & Resiliência">Bloco 3: Clima & Resiliência</option>
+                        </select>
+                        <div class="text-xs text-slate-500 font-medium whitespace-nowrap">
+                            <span id="materials-count" class="font-bold text-ocean-900">0</span> recursos
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de Cards de Materiais (Renderizado via JS) -->
+            <div id="materials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards inseridos dinamicamente -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO: AVALIAÇÃO E DEVOLUTIVA DA COMUNIDADE                           -->
+    <!-- ===================================================================== -->
+    <section id="avaliacao" class="py-16 md:py-24 bg-sand-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-3xl mb-12">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-coral-100 text-coral-600 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-chart-pie"></i> Etapa de Avaliação e Devolutiva
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ocean-900 mb-3">
+                    Avalie o Projeto e Ajude a Melhorar
+                </h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    Conforme previsto no nosso plano de extensão, a escuta da comunidade é essencial para medir o impacto dos materiais e planejar próximas ações na Baixada Santista.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Formulário Interativo (7 colunas) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="font-display font-bold text-xl text-ocean-900 mb-6 flex items-center gap-2">
+                        <i class="fa-regular fa-pen-to-square text-ocean-700"></i> Formulário Rápido de Feedback
+                    </h3>
+
+                    <form id="feedback-form" onsubmit="submitFeedback(event)" class="space-y-5">
+                        <!-- Pergunta 1 -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-800 mb-2">
+                                1. Qual é a sua relação com a zona costeira? *
+                            </label>
+                            <select id="fb-perfil" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:border-ocean-700">
+                                <option value="">Selecione uma opção...</option>
+                                <option value="Morador(a) da Baixada Santista">Morador(a) da Baixada Santista</option>
+                                <option value="Visitante / Turista no litoral">Visitante / Turista no litoral</option>
+                                <option value="Estudante / Pesquisador(a)">Estudante / Pesquisador(a)</option>
+                                <option value="Trabalhador(a) ligado(a) ao mar / pesca / turismo">Trabalhador(a) ligado(a) ao mar / pesca / turismo</option>
+                            </select>
+                        </div>
+
+                        <!-- Pergunta 2 -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-800 mb-2">
+                                2. Qual bloco de conteúdo você achou mais útil no seu dia a dia? *
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-sm">
+                                    <input type="radio" name="fb-bloco" value="Bloco 1: Ecossistemas" required class="text-ocean-700">
+                                    <span>Bloco 1: Ecossistemas</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-sm">
+                                    <input type="radio" name="fb-bloco" value="Bloco 2: Boas Práticas" class="text-ocean-700">
+                                    <span>Bloco 2: Boas Práticas</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-sm">
+                                    <input type="radio" name="fb-bloco" value="Bloco 3: Clima & Resiliência" class="text-ocean-700">
+                                    <span>Bloco 3: Clima</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Pergunta 3 -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-800 mb-2">
+                                3. Os textos e materiais estão claros e fáceis de entender? *
+                            </label>
+                            <select id="fb-clareza" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:border-ocean-700">
+                                <option value="Muito claros e acessíveis">Muito claros e acessíveis</option>
+                                <option value="Bons, mas podem ter mais exemplos visuais">Bons, mas podem ter mais exemplos visuais</option>
+                                <option value="Um pouco técnicos">Um pouco técnicos</option>
+                            </select>
+                        </div>
+
+                        <!-- Pergunta 4 -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-800 mb-2">
+                                4. Sugestão de tema, dúvida ou comentário para o grupo (opcional)
+                            </label>
+                            <textarea id="fb-comentario" rows="3" placeholder="Ex: Gostaria de ver mais informações sobre balneabilidade das praias ou coleta seletiva..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:border-ocean-700"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white font-display font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i> Enviar Avaliação
+                        </button>
+                    </form>
+
+                    <!-- Mensagem de Sucesso -->
+                    <div id="feedback-success" class="hidden mt-5 p-4 rounded-2xl bg-mangrove-50 border border-mangrove-200 text-mangrove-800 text-sm flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-mangrove-600 text-lg mt-0.5"></i>
+                        <div>
+                            <strong class="block">Obrigado pela sua contribuição!</strong>
+                            <span>Sua resposta foi registrada no painel de resultados ao lado para apoiar a avaliação do nosso projeto de extensão.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel de Resultados em Tempo Real (5 colunas) -->
+                <div class="lg:col-span-5 bg-ocean-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-sky-300 font-bold block">Painel de Devolutiva</span>
+                            <h3 class="font-display font-bold text-xl mt-0.5">Resultados Acumulados</h3>
+                        </div>
+                        <div class="px-3 py-1.5 rounded-xl bg-white/10 text-sm font-bold">
+                            <span id="total-responses">0</span> respostas
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-xs leading-relaxed mb-6">
+                        Indicadores consolidados da participação da comunidade para apresentação dos resultados da extensão universitária:
+                    </p>
+
+                    <!-- Barras de Progresso -->
+                    <div class="space-y-5" id="results-bars">
+                        <!-- Renderizado via JS -->
+                    </div>
+
+                    <!-- Comentários Recentes -->
+                    <div class="mt-8 pt-6 border-t border-white/15">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-3">Últimos Comentários da Comunidade</h4>
+                        <div id="recent-comments" class="space-y-2.5 max-h-44 overflow-y-auto pr-1 text-xs">
+                            <!-- Renderizado via JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ INSTITUCIONAL                                                  -->
+    <!-- ===================================================================== -->
+    <footer class="bg-ocean-950 text-slate-300 py-14 border-t border-ocean-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+                
+                <!-- Coluna Institucional -->
+                <div class="md:col-span-6 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-ocean-700 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+                        <div>
+                            <span class="font-display font-bold text-white text-lg block">Tutoria em Gestão de Sistemas Marinhos</span>
+                            <span class="text-xs text-sky-300 block">Atividade Extensionista • 2026</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-lg">
+                        Universidade Federal de São Paulo (UNIFESP) — Instituto do Mar (IMar) / Campus Baixada Santista.<br>
+                        Unidade Curricular: <em>Tecnologias e Estratégias para Gestão de Sistemas Marinhos e Costeiros</em> (BICT Mar - Noturno).
+                    </p>
+                </div>
+
+                    <div class="space-y-2">
+                        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Integrantes</h4>
+                        <ul class="text-sm text-slate-400 space-y-1.5">
+                            <li>David Guilherme Martins Avila Larrosa</li>
+                            <li>Tainara Criniti</li>
+                            <li>Thomas Seiji Maeda</li>
+                            <li>Alexandre de Carvalho Guariso</li>
+                        </ul>
+                    </div>
+
+                    <!-- Coluna Compartilhamento / QR Code -->
+                    <div class="space-y-4">
+                        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Apresentação & Divulgação</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Gere um QR Code instantâneo deste site para exibir nos slides da apresentação final ou compartilhar em grupos da região.
+                        </p>
+                        <button onclick="openQrModal()" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/15 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-qrcode"></i> Gerar QR Code do Site
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>Portal de curadoria educativa aberta para fins de extensão universitária e educação ambiental costeira.</p>
+                <a href="#inicio" class="text-sky-400 hover:text-sky-300 font-medium flex items-center gap-1">
+                    Voltar ao topo <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: SUGERIR / ADICIONAR NOVO LINK CURADO                         -->
+    <!-- ===================================================================== -->
+    <div id="add-material-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                <div>
+                    <h3 class="font-display font-bold text-xl text-ocean-900">Sugerir / Adicionar Link Curado</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Inclua guias, vídeos, aplicativos ou portais de instituições científicas confiáveis.</p>
+                </div>
+                <button onclick="closeAddMaterialModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="new-material-form" onsubmit="handleAddMaterial(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Título do Recurso *</label>
+                    <input type="text" id="mat-title" required placeholder="Ex: Guia da Cultura Oceânica para Todos" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-700">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Tipo de Mídia *</label>
+                        <select id="mat-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-ocean-700">
+                            <option value="guia">Guias / Cartilhas</option>
+                            <option value="video">Vídeos / Documentários</option>
+                            <option value="ferramenta">Apps / Ferramentas</option>
+                            <option value="monitoramento">Monitoramento / Dados</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Bloco Relacionado *</label>
+                        <select id="mat-block" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-ocean-700">
+                            <option value="Bloco 1: Ecossistemas">Bloco 1: Zona Costeira</option>
+                            <option value="Bloco 2: Boas Práticas">Bloco 2: Boas Práticas</option>
+                            <option value="Bloco 3: Clima & Resiliência">Bloco 3: Clima & Resiliência</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Instituição / Fonte *</label>
+                    <input type="text" id="mat-source" required placeholder="Ex: UNESCO, Projeto Tamar, CEMADEN..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-700">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Link (URL completa com https://) *</label>
+                    <input type="url" id="mat-url" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-700">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Por que vale a pena acessar? *</label>
+                    <textarea id="mat-desc" rows="2" required placeholder="Explique em 1 ou 2 frases o que o visitante vai aprender com esse recurso..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-700"></textarea>
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeAddMaterialModal()" class="flex-1 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-ocean-900 text-white font-semibold text-sm hover:bg-ocean-800 cursor-pointer">
+                        Adicionar à Biblioteca
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: QR CODE PARA SLIDES / DIVULGAÇÃO                             -->
+    <!-- ===================================================================== -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Compartilhar Projeto</span>
+                <button onclick="closeQrModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <h3 class="font-display font-bold text-xl text-ocean-900 mb-2">QR Code de Acesso</h3>
+            <p class="text-xs text-slate-500 mb-5">Aponte a câmera do celular para abrir o hub da Tutoria em Gestão de Sistemas Marinhos.</p>
+            
+            <div class="bg-sand-50 p-4 rounded-2xl border border-slate-200 inline-block mb-4">
+                <img id="qr-image" src="" alt="QR Code do Site" class="w-48 h-48 mx-auto rounded-lg" onerror="this.src='https://placehold.co/200x200/0A2540/FFFFFF?text=QR+Code'">
+            </div>
+
+            <div class="mb-4">
+                <input type="text" id="site-url-input" readonly class="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-600 text-center">
+            </div>
+
+            <button onclick="copySiteUrl()" id="copy-url-btn" class="w-full py-3 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-regular fa-copy"></i> Copiar Link do Site
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: LÓGICA INTERATIVA, CURADORIA E AVALIAÇÃO                  -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. MENU MOBILE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                closeMobileMenu();
+            }
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+        }
+
+        // 2. NAVEGAÇÃO ENTRE OS 3 BLOCOS
+        function switchBlock(blockNumber) {
+            // Oculta todos os painéis
+            document.querySelectorAll('.block-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            // Reseta estilo das abas
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                btn.classList.remove('tab-active');
+                btn.classList.add('tab-inactive');
+                btn.setAttribute('aria-selected', 'false');
+            }
+
+            // Ativa o painel e a aba selecionada
+            document.getElementById(`block-content-${blockNumber}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${blockNumber}`);
+            activeBtn.classList.remove('tab-inactive');
+            activeBtn.classList.add('tab-active');
+            activeBtn.setAttribute('aria-selected', 'true');
+        }
+
+        function selectBlockAndScroll(blockNumber) {
+            switchBlock(blockNumber);
+            document.getElementById('blocos').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 3. CHECKLIST INTERATIVO DO GUARDIÃO COSTEIRO (BLOCO 2)
+        function updateGuardianScore() {
+            const checks = document.querySelectorAll('.guardian-check');
+            let count = 0;
+            checks.forEach(c => { if (c.checked) count++; });
+
+            document.getElementById('guardian-score').textContent = count;
+            const pct = Math.round((count / checks.length) * 100);
+            document.getElementById('guardian-progress-bar').style.width = `${pct}%`;
+            const feedback = document.getElementById('guardian-feedback');
+
+            if (count === 0) {
+                feedback.className = "mt-6 p-4 rounded-2xl bg-ocean-50 border border-ocean-100 text-ocean-900 text-sm font-medium flex items-center gap-3";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-info text-ocean-700 text-lg"></i><span>Marque os itens acima para acompanhar seu progresso de engajamento costeiro!</span>`;
+            } else if (count <= 2) {
+                feedback.className = "mt-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-medium flex items-center gap-3";
+                feedback.innerHTML = `<i class="fa-solid fa-seedling text-amber-600 text-lg"></i><span>Bom começo (${count}/6)! Cada hábito adotado ajuda a reduzir a pressão sobre os ecossistemas da Baixada Santista.</span>`;
+            } else if (count <= 5) {
+                feedback.className = "mt-6 p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sky-900 text-sm font-medium flex items-center gap-3";
+                feedback.innerHTML = `<i class="fa-solid fa-water text-sky-600 text-lg"></i><span>Ótimo engajamento (${count}/6)! Você já pratica a maior parte das ações recomendadas pela gestão costeira.</span>`;
+            } else {
+                feedback.className = "mt-6 p-4 rounded-2xl bg-mangrove-50 border border-mangrove-200 text-mangrove-900 text-sm font-medium flex items-center gap-3";
+                feedback.innerHTML = `<i class="fa-solid fa-medal text-mangrove-600 text-lg"></i><span>Parabéns, Guardião(ã) Costeiro(a) (6/6)! Compartilhe este portal com amigos e familiares para multiplicar o cuidado com o mar.</span>`;
+            }
+        }
+
+        // 4. CURADORIA DE MATERIAIS (DADOS INICIAIS + LOCALSTORAGE)
+        const defaultMaterials = [
+            {
+                id: 1,
+                title: "Portal Cultura Oceânica para Todos",
+                category: "video",
+                block: "Bloco 1: Ecossistemas",
+                source: "UNESCO / IOC",
+                url: "https://oceanliteracy.unesco.org/",
+                desc: "Plataforma oficial da Década do Oceano com vídeos e recursos educativos sobre os 7 princípios da Cultura Oceânica e nossa conexão com o mar."
+            },
+            {
+                id: 2,
+                title: "Guia de Conservação Marinha e Tartarugas",
+                category: "guia",
+                block: "Bloco 1: Ecossistemas",
+                source: "Fundação Projeto Tamar",
+                url: "https://www.tamar.org.br/",
+                desc: "Materiais didáticos sobre biodiversidade marinha, ameaças da poluição plástica e ações de educação ambiental no litoral brasileiro."
+            },
+            {
+                id: 3,
+                title: "Conservação de Ecossistemas Costeiros e Estuarinos",
+                category: "guia",
+                block: "Bloco 1: Ecossistemas",
+                source: "Instituto Mar Azul",
+                url: "https://institutomarazul.org.br/",
+                desc: "Publicações e iniciativas voltadas à proteção da biodiversidade marinha e sensibilização ambiental nas comunidades litorâneas."
+            },
+            {
+                id: 4,
+                title: "Clean Swell — Monitoramento de Lixo nas Praias",
+                category: "ferramenta",
+                block: "Bloco 2: Boas Práticas",
+                source: "Ocean Conservancy",
+                url: "https://oceanconservancy.org/trash-free-seas/international-coastal-cleanup/cleanswell/",
+                desc: "Aplicativo gratuito de ciência cidadã para registrar resíduos coletados em mutirões de limpeza e alimentar o banco de dados global."
+            },
+            {
+                id: 5,
+                title: "iNaturalist — Biodiversidade Costeira",
+                category: "ferramenta",
+                block: "Bloco 2: Boas Práticas",
+                source: "California Academy & National Geographic",
+                url: "https://www.inaturalist.org/",
+                desc: "Registre fotos de animais e plantas de praias, costões e manguezais e contribua com pesquisadores na identificação de espécies."
+            },
+            {
+                id: 6,
+                title: "Qualidade das Praias da Baixada Santista",
+                category: "monitoramento",
+                block: "Bloco 2: Boas Práticas",
+                source: "CETESB / Governo de SP",
+                url: "https://qualipraia.cetesb.sp.gov.br/",
+                desc: "Boletim semanal de balneabilidade para verificar as condições sanitárias das praias antes do banho de mar."
+            },
+            {
+                id: 7,
+                title: "Painel de Monitoramento e Alertas Ambientais",
+                category: "monitoramento",
+                block: "Bloco 3: Clima & Resiliência",
+                source: "CEMADEN / Gov.br",
+                url: "https://www.gov.br/cemaden/pt-br",
+                desc: "Acompanhamento em tempo real de riscos hidrológicos, chuvas extremas e alertas preventivos para municípios da zona costeira."
+            },
+            {
+                id: 8,
+                title: "Boletim Oceanográfico e Previsão de Ressacas",
+                category: "monitoramento",
+                block: "Bloco 3: Clima & Resiliência",
+                source: "NPH-Unisanta",
+                url: "https://nph.unisanta.br/",
+                desc: "Dados regionais de nível do mar, altura de ondas e alertas de ressaca para os municípios da Baixada Santista."
+            },
+            {
+                id: 9,
+                title: "Mudanças Climáticas e Adaptação Costeira",
+                category: "guia",
+                block: "Bloco 3: Clima & Resiliência",
+                source: "ONU Meio Ambiente (PNUMA)",
+                url: "https://www.unep.org/pt-br",
+                desc: "Sínteses científicas acessíveis sobre elevação do nível do mar, aquecimento oceânico e adaptação baseada em ecossistemas."
+            }
+        ];
+
+        // Migra automaticamente caso haja dados antigos com categoria 'autoral' no localStorage
+        let storedMaterials = JSON.parse(localStorage.getItem('unifesp_mar_materials_curated'));
+        let materials = storedMaterials || defaultMaterials;
+        let currentFilter = 'todos';
+        let currentBlockFilter = 'todos';
+
+        const categoryBadges = {
+            guia: { label: 'Guias / Cartilhas', classes: 'bg-mangrove-100 text-mangrove-700 border-mangrove-200', icon: 'fa-book' },
+            video: { label: 'Vídeos / Documentários', classes: 'bg-indigo-100 text-indigo-800 border-indigo-200', icon: 'fa-circle-play' },
+            ferramenta: { label: 'Apps / Ferramentas', classes: 'bg-sky-100 text-sky-800 border-sky-200', icon: 'fa-mobile-screen' },
+            monitoramento: { label: 'Monitoramento / Dados', classes: 'bg-amber-100 text-amber-800 border-amber-200', icon: 'fa-chart-line' }
+        };
+
+        function renderMaterials() {
+            const grid = document.getElementById('materials-grid');
+            const filtered = materials.filter(m => {
+                const matchType = currentFilter === 'todos' || m.category === currentFilter;
+                const matchBlock = currentBlockFilter === 'todos' || m.block === currentBlockFilter;
+                return matchType && matchBlock;
+            });
+
+            document.getElementById('materials-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-sand-50 rounded-3xl border border-dashed border-slate-300">
+                        <p class="text-slate-500 text-sm">Nenhum recurso encontrado para essa combinação de filtros.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const badge = categoryBadges[item.category] || categoryBadges.guia;
+                return `
+                    <article class="group bg-sand-50/60 hover:bg-white rounded-3xl p-6 border border-slate-200 hover:border-ocean-600/50 hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${badge.classes}">
+                                    <i class="fa-solid ${badge.icon}"></i> ${badge.label}
+                                </span>
+                                <span class="text-[11px] font-semibold text-slate-500">${item.block}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-ocean-900 group-hover:text-ocean-700 transition-colors mb-2 leading-snug">
+                                ${item.title}
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                ${item.desc}
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                            <span class="text-xs font-medium text-slate-500 truncate max-w-[60%]">
+                                <i class="fa-solid fa-building-columns mr-1 text-slate-400"></i> ${item.source}
+                            </span>
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-700 hover:text-ocean-900 px-3 py-2 rounded-xl bg-ocean-50 hover:bg-ocean-100 transition-colors shrink-0">
+                                Acessar <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filterMaterials(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = "filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-ocean-900 text-white transition-all cursor-pointer";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer";
+                }
+            });
+            renderMaterials();
+        }
+
+        function filterByBlock(blockValue) {
+            currentBlockFilter = blockValue;
+            renderMaterials();
+        }
+
+        // Modal Adicionar Material
+        function openAddMaterialModal() {
+            document.getElementById('add-material-modal').classList.remove('hidden');
+        }
+        function closeAddMaterialModal() {
+            document.getElementById('add-material-modal').classList.add('hidden');
+        }
+
+        function handleAddMaterial(e) {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById('mat-title').value.trim(),
+                category: document.getElementById('mat-category').value,
+                block: document.getElementById('mat-block').value,
+                source: document.getElementById('mat-source').value.trim(),
+                url: document.getElementById('mat-url').value.trim(),
+                desc: document.getElementById('mat-desc').value.trim()
+            };
+
+            materials.unshift(newItem);
+            localStorage.setItem('unifesp_mar_materials_curated', JSON.stringify(materials));
+            document.getElementById('new-material-form').reset();
+            closeAddMaterialModal();
+            currentBlockFilter = 'todos';
+            document.getElementById('block-filter-select').value = 'todos';
+            filterMaterials('todos');
+        }
+
+        // 5. SISTEMA DE AVALIAÇÃO E DEVOLUTIVA (COM DADOS BASE + NOVAS RESPOSTAS)
+        const defaultFeedbackData = {
+            blocks: {
+                "Bloco 1: Ecossistemas": 4,
+                "Bloco 2: Boas Práticas": 7,
+                "Bloco 3: Clima & Resiliência": 5
+            },
+            comments: [
+                { perfil: "Morador(a) da Baixada Santista", text: "Muito bom ter os links organizados em um só lugar, principalmente o checklist de boas práticas!" },
+                { perfil: "Estudante / Pesquisador(a)", text: "A explicação sobre a relação entre restinga, manguezal e ressacas ficou bem clara." }
+            ]
+        };
+
+        let feedbackData = JSON.parse(localStorage.getItem('unifesp_mar_feedback')) || defaultFeedbackData;
+
+        function renderFeedbackDashboard() {
+            const total = Object.values(feedbackData.blocks).reduce((a, b) => a + b, 0);
+            document.getElementById('total-responses').textContent = total;
+
+            const barsContainer = document.getElementById('results-bars');
+            const colors = {
+                "Bloco 1: Ecossistemas": "bg-sky-400",
+                "Bloco 2: Boas Práticas": "bg-teal-400",
+                "Bloco 3: Clima & Resiliência": "bg-amber-400"
+            };
+
+            barsContainer.innerHTML = Object.entries(feedbackData.blocks).map(([label, count]) => {
+                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                            <span class="text-slate-100">${label}</span>
+                            <span class="text-sky-300">${pct}% (${count})</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="${colors[label]} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const commentsContainer = document.getElementById('recent-comments');
+            commentsContainer.innerHTML = feedbackData.comments.slice(0, 4).map(c => `
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                    <span class="font-bold text-teal-300 block mb-0.5">${c.perfil}</span>
+                    <p class="text-slate-200 leading-relaxed">"${c.text}"</p>
+                </div>
+            `).join('');
+        }
+
+        function submitFeedback(e) {
+            e.preventDefault();
+            const perfil = document.getElementById('fb-perfil').value;
+            const blocoRadio = document.querySelector('input[name="fb-bloco"]:checked');
+            const comentario = document.getElementById('fb-comentario').value.trim();
+
+            if (!blocoRadio) return;
+
+            const bloco = blocoRadio.value;
+            feedbackData.blocks[bloco] = (feedbackData.blocks[bloco] || 0) + 1;
+
+            if (comentario) {
+                feedbackData.comments.unshift({ perfil, text: comentario });
+            }
+
+            localStorage.setItem('unifesp_mar_feedback', JSON.stringify(feedbackData));
+            renderFeedbackDashboard();
+
+            document.getElementById('feedback-form').reset();
+            const successBox = document.getElementById('feedback-success');
+            successBox.classList.remove('hidden');
+            setTimeout(() => successBox.classList.add('hidden'), 6000);
+        }
+
+        // 6. MODAL QR CODE E CÓPIA DE URL
+        function openQrModal() {
+            const currentUrl = window.location.href;
+            document.getElementById('site-url-input').value = currentUrl;
+            const encoded = encodeURIComponent(currentUrl);
+            document.getElementById('qr-image').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=0A2540&data=${encoded}`;
+            document.getElementById('qr-modal').classList.remove('hidden');
+        }
+
+        function closeQrModal() {
+            document.getElementById('qr-modal').classList.add('hidden');
+        }
+
+        function copySiteUrl() {
+            const input = document.getElementById('site-url-input');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+
+            const btn = document.getElementById('copy-url-btn');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-check"></i> Link Copiado!`;
+            btn.classList.replace('bg-ocean-900', 'bg-mangrove-600');
+            setTimeout(() => {
+                btn.innerHTML = originalHtml;
+                btn.classList.replace('bg-mangrove-600', 'bg-ocean-900');
+            }, 2500);
+        }
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMaterials();
+            renderFeedbackDashboard();
+        });
+    </script>
+</body>
+</html>
