@@ -695,12 +695,52 @@
                     </p>
                 </div>
 
-                <!-- Botão Sugerir / Adicionar Link Curado -->
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="openAddMaterialModal()" class="px-4 py-3 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-plus"></i> Sugerir / Adicionar Link Curado
+                <!-- Controles administrativos: aparecem somente no modo admin -->
+                <div id="admin-controls" class="hidden flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">
+                        <i class="fa-solid fa-shield-halved"></i> Modo administrador
+                    </span>
+                    <button id="admin-add-material" type="button" onclick="openAddMaterialModal()" class="px-4 py-3 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i> Adicionar Link Curado
+                    </button>
+                    <button id="admin-exit" type="button" class="px-3 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-all cursor-pointer">
+                        Sair do admin
                     </button>
                 </div>
+            </div>
+
+            <!-- Busca por relevância + filtros -->
+            <div class="mb-5">
+                <label for="materials-search" class="block text-sm font-semibold text-ocean-900 mb-2">
+                    <i class="fa-solid fa-magnifying-glass mr-1.5 text-ocean-700"></i>
+                    Encontre um material
+                </label>
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input
+                        id="materials-search"
+                        type="search"
+                        autocomplete="off"
+                        placeholder="Ex.: tartarugas, lixo nas praias, qualidade da água, ressacas..."
+                        aria-describedby="materials-search-help"
+                        class="w-full pl-11 pr-12 py-3.5 rounded-2xl border border-slate-300 bg-sand-50 text-slate-800 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-ocean-600/20 focus:border-ocean-700 transition-all"
+                    >
+                    <button
+                        id="clear-materials-search"
+                        type="button"
+                        aria-label="Limpar busca"
+                        title="Limpar busca"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-400 hover:text-ocean-900 hover:bg-slate-100 transition-colors"
+                    >
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <p id="materials-search-help" class="text-xs text-slate-500 mt-2">
+                    Digite um tema, problema ou palavra-chave. Os materiais mais relacionados aparecem primeiro.
+                </p>
+                <p id="admin-shortcut-hint" class="hidden text-xs text-amber-700 mt-2">
+                    Atalho administrativo ativado: Ctrl + Shift + F. Os controles de exclusão aparecem em cada material.
+                </p>
             </div>
 
             <!-- Barra de Filtros Dupla (Tipo de Mídia + Bloco Temático) -->
@@ -742,6 +782,10 @@
             <div id="materials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Cards inseridos dinamicamente -->
             </div>
+
+            <!-- Paginação: até 9 recursos por página -->
+            <nav id="materials-pagination" class="hidden mt-8 flex-wrap items-center justify-center gap-2" aria-label="Paginação dos recursos">
+            </nav>
 
         </div>
     </section>
@@ -951,6 +995,23 @@
 
             <form id="new-material-form" onsubmit="handleAddMaterial(event)" class="space-y-4">
                 <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">O que você deseja adicionar? *</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="mat-kind" value="link" checked class="peer sr-only">
+                            <span class="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-600 peer-checked:border-ocean-700 peer-checked:bg-ocean-50 peer-checked:text-ocean-900">
+                                <i class="fa-solid fa-link"></i> Site / Link
+                            </span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="mat-kind" value="file" class="peer sr-only">
+                            <span class="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-600 peer-checked:border-ocean-700 peer-checked:bg-ocean-50 peer-checked:text-ocean-900">
+                                <i class="fa-solid fa-file-arrow-up"></i> Arquivo
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Título do Recurso *</label>
                     <input type="text" id="mat-title" required placeholder="Ex: Guia da Cultura Oceânica para Todos" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-700">
                 </div>
@@ -980,9 +1041,16 @@
                     <input type="text" id="mat-source" required placeholder="Ex: UNESCO, Projeto Tamar, CEMADEN..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-700">
                 </div>
 
-                <div>
+                <div id="mat-link-field">
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Link (URL completa com https://) *</label>
-                    <input type="url" id="mat-url" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-700">
+                    <input type="url" id="mat-url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-700">
+                </div>
+
+                <div id="mat-file-field" class="hidden">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Selecionar arquivo *</label>
+                    <input type="file" id="mat-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg,.webp" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white file:mr-3 file:rounded-lg file:border-0 file:bg-ocean-50 file:px-3 file:py-2 file:text-ocean-800 file:font-semibold">
+                    <p class="text-xs text-slate-500 mt-1.5">PDF, Word, PowerPoint, Excel, CSV, TXT e imagens. Tamanho máximo: 20 MB.</p>
+                    <p id="mat-file-name" class="text-xs text-ocean-700 mt-1"></p>
                 </div>
 
                 <div>
@@ -1198,6 +1266,104 @@
         let materials = storedMaterials || defaultMaterials;
         let currentFilter = 'todos';
         let currentBlockFilter = 'todos';
+        let currentSearchQuery = '';
+        let currentPage = 1;
+        const MATERIALS_PER_PAGE = 9;
+        let isAdminMode = false;
+
+        // Normaliza acentos e aproximações comuns para facilitar buscas em português.
+        function normalizeSearchText(value) {
+            return String(value || '')
+                .normalize('NFD')
+                .replace(/[\\u0300-\\u036f]/g, '')
+                .toLocaleLowerCase('pt-BR')
+                .replace(/[^a-z0-9\\s-]/g, ' ')
+                .replace(/\\s+/g, ' ')
+                .trim();
+        }
+
+        // Termos relacionados ajudam a encontrar materiais mesmo sem usar o título exato.
+        const searchSynonyms = {
+            tartaruga: ['tartarugas', 'fauna marinha', 'animais marinhos', 'quelonios'],
+            tartarugas: ['tartaruga', 'fauna marinha', 'animais marinhos', 'quelonios'],
+            lixo: ['residuos', 'poluicao', 'plastico', 'microplastico', 'limpeza de praia'],
+            residuos: ['lixo', 'poluicao', 'plastico', 'microplastico'],
+            plastico: ['lixo', 'residuos', 'poluicao', 'microplastico'],
+            praia: ['praias', 'litoral', 'zona costeira', 'balneabilidade'],
+            praias: ['praia', 'litoral', 'zona costeira', 'balneabilidade'],
+            agua: ['balneabilidade', 'qualidade da agua', 'poluicao', 'cetesb'],
+            balneabilidade: ['qualidade da agua', 'praias', 'banho de mar', 'cetesb'],
+            ressaca: ['ressacas', 'ondas', 'nivel do mar', 'alertas costeiros'],
+            ressacas: ['ressaca', 'ondas', 'nivel do mar', 'alertas costeiros'],
+            onda: ['ondas', 'ressaca', 'previsao oceanografica'],
+            ondas: ['onda', 'ressaca', 'previsao oceanografica'],
+            clima: ['mudancas climaticas', 'aquecimento global', 'nivel do mar', 'adaptacao'],
+            aquecimento: ['mudancas climaticas', 'clima', 'oceano'],
+            enchente: ['alagamento', 'chuva extrema', 'risco hidrologico'],
+            enchentes: ['alagamento', 'chuva extrema', 'risco hidrologico'],
+            alagamento: ['enchente', 'chuva extrema', 'risco hidrologico'],
+            chuva: ['chuvas extremas', 'cemaden', 'alertas', 'alagamento'],
+            biodiversidade: ['especies', 'fauna', 'flora', 'ecossistemas'],
+            especies: ['biodiversidade', 'fauna', 'flora', 'inaturalist'],
+            manguezal: ['manguezais', 'estuarios', 'ecossistemas costeiros'],
+            manguezais: ['manguezal', 'estuarios', 'ecossistemas costeiros'],
+            restinga: ['vegetacao costeira', 'dunas', 'ecossistemas costeiros'],
+            tartarugas: ['conservacao marinha', 'fauna'],
+            aplicativo: ['app', 'ferramenta', 'ciencia cidada'],
+            app: ['aplicativo', 'ferramenta', 'ciencia cidada'],
+            monitoramento: ['dados', 'painel', 'boletim', 'alertas'],
+            alerta: ['alertas', 'cemaden', 'risco', 'monitoramento'],
+            alertas: ['alerta', 'cemaden', 'risco', 'monitoramento'],
+            oceano: ['marinho', 'marinha', 'cultura oceanica'],
+            estuario: ['estuarios', 'manguezal', 'zona costeira']
+        };
+
+        function getMaterialSearchScore(item, query) {
+            const normalizedQuery = normalizeSearchText(query);
+            if (!normalizedQuery) return 0;
+
+            const fields = {
+                title: normalizeSearchText(item.title),
+                desc: normalizeSearchText(item.desc),
+                source: normalizeSearchText(item.source),
+                block: normalizeSearchText(item.block),
+                category: normalizeSearchText(categoryBadges[item.category]?.label || item.category)
+            };
+            const searchableText = Object.values(fields).join(' ');
+            const queryTerms = normalizedQuery.split(' ').filter(Boolean);
+            const expandedTerms = new Set(queryTerms);
+
+            queryTerms.forEach(term => {
+                (searchSynonyms[term] || []).forEach(synonym => {
+                    normalizeSearchText(synonym).split(' ').forEach(word => expandedTerms.add(word));
+                });
+            });
+
+            let score = 0;
+            let matchedTerms = 0;
+
+            queryTerms.forEach(term => {
+                let termScore = 0;
+                if (fields.title.includes(term)) termScore = Math.max(termScore, 10);
+                if (fields.desc.includes(term)) termScore = Math.max(termScore, 5);
+                if (fields.source.includes(term)) termScore = Math.max(termScore, 4);
+                if (fields.block.includes(term) || fields.category.includes(term)) termScore = Math.max(termScore, 2);
+                if (termScore > 0) {
+                    score += termScore;
+                    matchedTerms++;
+                }
+            });
+
+            // Sinônimos ampliam a busca, mas têm peso menor que a palavra digitada.
+            expandedTerms.forEach(term => {
+                if (queryTerms.includes(term) || term.length < 3 || !searchableText.includes(term)) return;
+                score += fields.title.includes(term) ? 3 : fields.desc.includes(term) ? 1.5 : 1;
+            });
+
+            if (matchedTerms === queryTerms.length && queryTerms.length > 1) score += 4;
+            if (fields.title === normalizedQuery) score += 12;
+            return score;
+        }
 
         const categoryBadges = {
             guia: { label: 'Guias / Cartilhas', classes: 'bg-mangrove-100 text-mangrove-700 border-mangrove-200', icon: 'fa-book' },
@@ -1208,13 +1374,29 @@
 
         function renderMaterials() {
             const grid = document.getElementById('materials-grid');
-            const filtered = materials.filter(m => {
-                const matchType = currentFilter === 'todos' || m.category === currentFilter;
-                const matchBlock = currentBlockFilter === 'todos' || m.block === currentBlockFilter;
-                return matchType && matchBlock;
-            });
+            const filtered = materials
+                .map((material, originalIndex) => ({
+                    material,
+                    originalIndex,
+                    score: getMaterialSearchScore(material, currentSearchQuery)
+                }))
+                .filter(({ material, score }) => {
+                    const matchType = currentFilter === 'todos' || material.category === currentFilter;
+                    const matchBlock = currentBlockFilter === 'todos' || material.block === currentBlockFilter;
+                    const matchSearch = !currentSearchQuery.trim() || score > 0;
+                    return matchType && matchBlock && matchSearch;
+                })
+                .sort((a, b) => {
+                    if (currentSearchQuery.trim() && b.score !== a.score) return b.score - a.score;
+                    return a.originalIndex - b.originalIndex;
+                })
+                .map(({ material }) => material);
 
             document.getElementById('materials-count').textContent = filtered.length;
+
+            const pagination = document.getElementById('materials-pagination');
+            const totalPages = Math.max(1, Math.ceil(filtered.length / MATERIALS_PER_PAGE));
+            currentPage = Math.min(currentPage, totalPages);
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
@@ -1222,10 +1404,40 @@
                         <p class="text-slate-500 text-sm">Nenhum recurso encontrado para essa combinação de filtros.</p>
                     </div>
                 `;
+                pagination.classList.add('hidden');
+                pagination.innerHTML = '';
                 return;
             }
 
-            grid.innerHTML = filtered.map(item => {
+            const startIndex = (currentPage - 1) * MATERIALS_PER_PAGE;
+            const pageMaterials = filtered.slice(startIndex, startIndex + MATERIALS_PER_PAGE);
+
+            pagination.classList.toggle('hidden', totalPages <= 1);
+            pagination.classList.toggle('flex', totalPages > 1);
+            if (totalPages > 1) {
+                const pageButtons = [];
+                const firstVisible = Math.max(1, currentPage - 2);
+                const lastVisible = Math.min(totalPages, currentPage + 2);
+
+                for (let page = firstVisible; page <= lastVisible; page++) {
+                    pageButtons.push(`<button type="button" onclick="goToMaterialsPage(${page})" aria-label="Ir para a página ${page}" aria-current="${page === currentPage ? 'page' : 'false'}" class="min-w-10 h-10 px-3 rounded-xl text-sm font-semibold transition-colors ${page === currentPage ? 'bg-ocean-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${page}</button>`);
+                }
+
+                pagination.innerHTML = `
+                    <button type="button" onclick="goToMaterialsPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-4 h-10 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> Anterior
+                    </button>
+                    ${firstVisible > 1 ? `<button type="button" onclick="goToMaterialsPage(1)" class="min-w-10 h-10 px-3 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">1</button><span class="px-1 text-slate-400">…</span>` : ''}
+                    ${pageButtons.join('')}
+                    ${lastVisible < totalPages ? `<span class="px-1 text-slate-400">…</span><button type="button" onclick="goToMaterialsPage(${totalPages})" class="min-w-10 h-10 px-3 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">${totalPages}</button>` : ''}
+                    <button type="button" onclick="goToMaterialsPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-4 h-10 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed">
+                        Próxima <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                    <span class="w-full text-center text-xs text-slate-500 mt-1">Página ${currentPage} de ${totalPages}</span>
+                `;
+            }
+
+            grid.innerHTML = pageMaterials.map(item => {
                 const badge = categoryBadges[item.category] || categoryBadges.guia;
                 return `
                     <article class="group bg-sand-50/60 hover:bg-white rounded-3xl p-6 border border-slate-200 hover:border-ocean-600/50 hover:shadow-lg transition-all flex flex-col justify-between">
@@ -1234,7 +1446,10 @@
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${badge.classes}">
                                     <i class="fa-solid ${badge.icon}"></i> ${badge.label}
                                 </span>
-                                <span class="text-[11px] font-semibold text-slate-500">${item.block}</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[11px] font-semibold text-slate-500">${item.block}</span>
+                                    ${isAdminMode ? `<button type="button" data-delete-material="${String(item.id)}" title="Excluir este material" aria-label="Excluir ${item.title}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                                </div>
                             </div>
                             <h3 class="font-display font-bold text-lg text-ocean-900 group-hover:text-ocean-700 transition-colors mb-2 leading-snug">
                                 ${item.title}
@@ -1248,16 +1463,30 @@
                             <span class="text-xs font-medium text-slate-500 truncate max-w-[60%]">
                                 <i class="fa-solid fa-building-columns mr-1 text-slate-400"></i> ${item.source}
                             </span>
-                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-700 hover:text-ocean-900 px-3 py-2 rounded-xl bg-ocean-50 hover:bg-ocean-100 transition-colors shrink-0">
-                                Acessar <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
+                            ${item.resourceType === 'file'
+                                ? `<button type="button" onclick="openMaterialFile('${String(item.id)}')" class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-700 hover:text-ocean-900 px-3 py-2 rounded-xl bg-ocean-50 hover:bg-ocean-100 transition-colors shrink-0"><i class="fa-solid fa-file-arrow-down"></i> Abrir ${String(item.fileName || 'arquivo').replace(/</g, '&lt;')}</button>`
+                                : `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-700 hover:text-ocean-900 px-3 py-2 rounded-xl bg-ocean-50 hover:bg-ocean-100 transition-colors shrink-0">Acessar <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`}
                         </div>
                     </article>
                 `;
             }).join('');
         }
 
+        function goToMaterialsPage(page) {
+            const totalMatching = materials.filter(material => {
+                const matchType = currentFilter === 'todos' || material.category === currentFilter;
+                const matchBlock = currentBlockFilter === 'todos' || material.block === currentBlockFilter;
+                const matchSearch = !currentSearchQuery.trim() || getMaterialSearchScore(material, currentSearchQuery) > 0;
+                return matchType && matchBlock && matchSearch;
+            }).length;
+            const totalPages = Math.max(1, Math.ceil(totalMatching / MATERIALS_PER_PAGE));
+            currentPage = Math.min(Math.max(1, page), totalPages);
+            renderMaterials();
+            document.getElementById('materials-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         function filterMaterials(category) {
+            currentPage = 1;
             currentFilter = category;
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 if (btn.dataset.filter === category) {
@@ -1270,37 +1499,169 @@
         }
 
         function filterByBlock(blockValue) {
+            currentPage = 1;
             currentBlockFilter = blockValue;
             renderMaterials();
         }
 
+        // Modo administrativo (atalho de interface; não substitui autenticação no servidor).
+        function setAdminMode(enabled) {
+            isAdminMode = Boolean(enabled);
+            const controls = document.getElementById('admin-controls');
+            const hint = document.getElementById('admin-shortcut-hint');
+
+            controls.classList.toggle('hidden', !isAdminMode);
+            controls.classList.toggle('flex', isAdminMode);
+            hint.classList.toggle('hidden', !isAdminMode);
+            document.body.classList.toggle('admin-mode-active', isAdminMode);
+            renderMaterials();
+        }
+
+        function deleteMaterial(materialId) {
+            if (!isAdminMode) return;
+
+            const material = materials.find(item => String(item.id) === String(materialId));
+            if (!material) return;
+
+            const confirmed = window.confirm(`Tem certeza de que deseja excluir "${material.title}"? Esta ação não poderá ser desfeita neste navegador.`);
+            if (!confirmed) return;
+
+            const removedItem = material;
+            materials = materials.filter(item => String(item.id) !== String(materialId));
+            localStorage.setItem('unifesp_mar_materials_curated', JSON.stringify(materials));
+            if (removedItem.resourceType === 'file') {
+                openMaterialFilesDB().then(db => {
+                    const transaction = db.transaction(MATERIAL_FILES_STORE, 'readwrite');
+                    transaction.objectStore(MATERIAL_FILES_STORE).delete(String(materialId));
+                    transaction.oncomplete = () => db.close();
+                    transaction.onerror = () => db.close();
+                }).catch(error => console.warn('Não foi possível remover o arquivo armazenado:', error));
+            }
+            renderMaterials();
+        }
+
+        // Arquivos anexados ficam no IndexedDB deste navegador.
+        const MATERIAL_FILES_DB = 'unifesp_mar_material_files';
+        const MATERIAL_FILES_STORE = 'files';
+
+        function openMaterialFilesDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(MATERIAL_FILES_DB, 1);
+                request.onupgradeneeded = () => {
+                    const db = request.result;
+                    if (!db.objectStoreNames.contains(MATERIAL_FILES_STORE)) {
+                        db.createObjectStore(MATERIAL_FILES_STORE, { keyPath: 'id' });
+                    }
+                };
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function saveMaterialFile(id, file) {
+            const db = await openMaterialFilesDB();
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(MATERIAL_FILES_STORE, 'readwrite');
+                transaction.objectStore(MATERIAL_FILES_STORE).put({ id: String(id), blob: file, name: file.name, type: file.type });
+                transaction.oncomplete = () => { db.close(); resolve(); };
+                transaction.onerror = () => { db.close(); reject(transaction.error); };
+            });
+        }
+
+        async function openMaterialFile(id) {
+            try {
+                const db = await openMaterialFilesDB();
+                const record = await new Promise((resolve, reject) => {
+                    const request = db.transaction(MATERIAL_FILES_STORE, 'readonly').objectStore(MATERIAL_FILES_STORE).get(String(id));
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+                db.close();
+                if (!record || !record.blob) {
+                    alert('Não foi possível localizar este arquivo neste navegador. Ele pode ter sido adicionado em outro dispositivo.');
+                    return;
+                }
+                const fileUrl = URL.createObjectURL(record.blob);
+                const opened = window.open(fileUrl, '_blank', 'noopener');
+                if (!opened) {
+                    const link = document.createElement('a');
+                    link.href = fileUrl;
+                    link.download = record.name || 'arquivo';
+                    link.click();
+                }
+                setTimeout(() => URL.revokeObjectURL(fileUrl), 60000);
+            } catch (error) {
+                console.error('Erro ao abrir arquivo:', error);
+                alert('Não foi possível abrir o arquivo. Verifique o armazenamento do navegador.');
+            }
+        }
+
         // Modal Adicionar Material
         function openAddMaterialModal() {
+            if (!isAdminMode) return;
             document.getElementById('add-material-modal').classList.remove('hidden');
         }
         function closeAddMaterialModal() {
             document.getElementById('add-material-modal').classList.add('hidden');
         }
 
-        function handleAddMaterial(e) {
+        async function handleAddMaterial(e) {
             e.preventDefault();
+            if (!isAdminMode) return;
+
+            const resourceType = document.querySelector('input[name="mat-kind"]:checked').value;
+            const selectedFile = document.getElementById('mat-file').files[0];
+
+            if (resourceType === 'file' && !selectedFile) {
+                alert('Selecione um arquivo para adicionar à biblioteca.');
+                return;
+            }
+            if (selectedFile && selectedFile.size > 20 * 1024 * 1024) {
+                alert('O arquivo ultrapassa o limite de 20 MB.');
+                return;
+            }
+
+            const newId = Date.now();
             const newItem = {
-                id: Date.now(),
+                id: newId,
                 title: document.getElementById('mat-title').value.trim(),
                 category: document.getElementById('mat-category').value,
                 block: document.getElementById('mat-block').value,
                 source: document.getElementById('mat-source').value.trim(),
-                url: document.getElementById('mat-url').value.trim(),
-                desc: document.getElementById('mat-desc').value.trim()
+                url: resourceType === 'link' ? document.getElementById('mat-url').value.trim() : '',
+                desc: document.getElementById('mat-desc').value.trim(),
+                resourceType: resourceType
             };
 
-            materials.unshift(newItem);
-            localStorage.setItem('unifesp_mar_materials_curated', JSON.stringify(materials));
-            document.getElementById('new-material-form').reset();
-            closeAddMaterialModal();
-            currentBlockFilter = 'todos';
-            document.getElementById('block-filter-select').value = 'todos';
-            filterMaterials('todos');
+            try {
+                if (resourceType === 'file') {
+                    await saveMaterialFile(newId, selectedFile);
+                    newItem.fileName = selectedFile.name;
+                    newItem.fileType = selectedFile.type || 'application/octet-stream';
+                }
+
+                materials.unshift(newItem);
+                localStorage.setItem('unifesp_mar_materials_curated', JSON.stringify(materials));
+                document.getElementById('new-material-form').reset();
+                updateMaterialInputMode();
+                document.getElementById('mat-file-name').textContent = '';
+                closeAddMaterialModal();
+                currentBlockFilter = 'todos';
+                document.getElementById('block-filter-select').value = 'todos';
+                filterMaterials('todos');
+            } catch (error) {
+                console.error('Erro ao salvar recurso:', error);
+                alert('Não foi possível salvar o arquivo neste navegador. Tente um arquivo menor ou outro navegador.');
+            }
+        }
+
+        function updateMaterialInputMode() {
+            const selectedKind = document.querySelector('input[name="mat-kind"]:checked')?.value || 'link';
+            const isFile = selectedKind === 'file';
+            document.getElementById('mat-link-field').classList.toggle('hidden', isFile);
+            document.getElementById('mat-file-field').classList.toggle('hidden', !isFile);
+            document.getElementById('mat-url').required = !isFile;
+            document.getElementById('mat-file').required = isFile;
         }
 
         // 5. SISTEMA DE AVALIAÇÃO E DEVOLUTIVA (COM DADOS BASE + NOVAS RESPOSTAS)
@@ -1408,6 +1769,57 @@
 
         // Inicialização
         window.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('materials-search');
+            const clearSearchButton = document.getElementById('clear-materials-search');
+
+            // Ctrl + Shift + F alterna a visualização administrativa.
+            document.addEventListener('keydown', (event) => {
+                if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'f') {
+                    event.preventDefault();
+                    setAdminMode(!isAdminMode);
+                }
+
+                if (event.key === 'Escape' && isAdminMode) {
+                    setAdminMode(false);
+                }
+            });
+
+            document.getElementById('admin-exit').addEventListener('click', () => setAdminMode(false));
+
+            document.querySelectorAll('input[name="mat-kind"]').forEach(radio => {
+                radio.addEventListener('change', updateMaterialInputMode);
+            });
+            document.getElementById('mat-file').addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                document.getElementById('mat-file-name').textContent = file
+                    ? `Selecionado: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`
+                    : '';
+            });
+            updateMaterialInputMode();
+
+            // Delegação: os cartões são recriados a cada pesquisa/filtro.
+            document.getElementById('materials-grid').addEventListener('click', (event) => {
+                const deleteButton = event.target.closest('[data-delete-material]');
+                if (!deleteButton) return;
+                deleteMaterial(deleteButton.getAttribute('data-delete-material'));
+            });
+
+            searchInput.addEventListener('input', () => {
+                currentPage = 1;
+                currentSearchQuery = searchInput.value;
+                clearSearchButton.classList.toggle('hidden', !currentSearchQuery);
+                renderMaterials();
+            });
+
+            clearSearchButton.addEventListener('click', () => {
+                searchInput.value = '';
+                currentSearchQuery = '';
+                currentPage = 1;
+                clearSearchButton.classList.add('hidden');
+                searchInput.focus();
+                renderMaterials();
+            });
+
             renderMaterials();
             renderFeedbackDashboard();
         });
